@@ -1,0 +1,37 @@
+# Medical Image Analysis Platform - Backend Dependencies
+# Python 3.9+ required
+
+# Flask Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+werkzeug==3.0.1
+
+# Deep Learning Frameworks
+tensorflow==2.15.0
+keras==3.0.0
+torch==2.0.0
+torchvision==0.15.0
+
+# Image Processing
+pillow==10.4.0
+opencv-python==4.8.0.76
+scikit-image==0.21.0
+
+# Numerical Computing
+numpy==1.26.0
+scipy==1.11.0
+
+# Medical Imaging (PADCOM colorization)
+pydicom==2.3.0
+SimpleITK==2.2.0
+monai==1.3.0
+
+# Visualization
+matplotlib==3.7.0
+seaborn==0.12.0
+
+# Configuration
+PyYAML==6.0
+
+# Utilities
+tqdm==4.65.0

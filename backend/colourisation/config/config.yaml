@@ -1,0 +1,73 @@
+# PADCOM Configuration - Medical-Safe Colorization Pipeline
+
+# Input/Output Paths
+paths:
+  input_dir: "data/raw"
+  output_dir: "data/colorized"
+  processed_dir: "data/processed"
+  model_dir: "src/models/weights"
+
+# Image Processing
+preprocessing:
+  target_size: [512, 512]
+  normalize: true
+  intensity_window: [0, 255]  # For DICOM windowing if needed
+  
+# Lung Segmentation
+segmentation:
+  model_type: "threshold"  # Options: unet, monai, threshold (use threshold until models are trained)
+  confidence_threshold: 0.5
+  min_lung_area: 1000  # pixels
+  apply_morphology: true
+  
+# Detection/Probability Map
+detection:
+  model_type: "pneumonia"  # Options: pneumonia (trained model), attention, classifier, intensity
+  model_path: "densenet_pneumonia_classifier.h5"  # Path to DenseNet model
+  probability_smoothing: true
+  smoothing_kernel: 5
+  
+# Colorization Parameters (FIXED - DO NOT MODIFY)
+colorization:
+  # Discrete probability bins with fixed colors
+  color_bins:
+    - range: [0.0, 0.2]
+      meaning: "Very Low / Normal"
+      rgb: [0, 102, 204]
+      hex: "#0066CC"
+    - range: [0.2, 0.4]
+      meaning: "Low"
+      rgb: [0, 153, 136]
+      hex: "#009988"
+    - range: [0.4, 0.6]
+      meaning: "Moderate"
+      rgb: [255, 204, 0]
+      hex: "#FFCC00"
+    - range: [0.6, 0.8]
+      meaning: "High"
+      rgb: [255, 102, 0]
+      hex: "#FF6600"
+    - range: [0.8, 1.0]
+      meaning: "Very High"
+      rgb: [204, 0, 0]
+      hex: "#CC0000"
+  
+  # Alpha blending
+  alpha: 0.35  # Range: 0.25 - 0.40
+  
+  # Restrictions
+  colorize_only_lungs: true
+  preserve_grayscale: true
+
+# Visualization
+visualization:
+  show_legend: true
+  show_disclaimer: true
+  output_format: "png"  # Options: png, jpg, both
+  dpi: 300
+  side_by_side: true  # Show original + overlay
+
+# Mandatory Disclaimer (DO NOT MODIFY)
+disclaimer: |
+  Colour overlay represents AI-derived risk estimation and visual interpretation.
+  It does not represent real tissue colour or anatomical reconstruction.
